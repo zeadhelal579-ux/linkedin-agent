@@ -1,37 +1,72 @@
+# LinkedIn Agent · دليل التشغيل
+
+من جذر المشروع نفّذ `bash run-local.sh` ثم افتح [http://127.0.0.1:8765/](http://127.0.0.1:8765/) بعد ظهور `READY`. لتشغيل نسخة العرض المستقلة استخدم `python3 front-deploy/run.py` وافتح 4863. نسخة العرض تعرض كامل الواجهة ببيانات اصطناعية ومحاكاة محلية داخل المتصفح.
+
+يساعد صاحب المشروع في تنظيم الشهادات والملفات وصياغة مسودة إنجليزية يمكن مراجعتها قبل النشر. يعمل التطبيق الأصلي على جهاز المستخدم.
+
+[التشغيل والوثائق](main.md) · [PDF](docs/Project-Overview.pdf) · [نتائج الاختبار](CHECK-REPORT.md)
+
+<!-- end-check -->
+
 # LinkedIn Agent
 
-Local achievement-management and writing workspace for preparing reviewable English LinkedIn post drafts.
+أداة محلية على Linux/KDE لترتيب إنجازاتك وتجهيز بوستات بالإنجليزي. موديل الكتابة **Gemma 4 26B A4B UD-Q3_K_M** في `runtime/models`، وOllama بيشتغل على `127.0.0.1:18434` بإعداد منع خدمات Ollama السحابية. اسم الموديل النشط ظاهر في الواجهة. البيانات الشخصية في `container`.
 
-## Features
+## التشغيل
 
-- Import and categorize certificates, documents, projects and competition evidence.
-- Extract text locally, flag sensitive information and review relevant excerpts.
-- Draft and revise posts with a local Ollama model and editable writing guides.
-- Preview captions and media, retain version history, approve drafts and record publication.
-- Prepare profile text and reminders; the connected local application supports optional user-authorized LinkedIn integration.
-
-## Branches
-
-| Branch | Contents |
-| --- | --- |
-| [main](https://github.com/zeadhelal579-ux/linkedin-agent/tree/main) | Project overview |
-| [frontend](https://github.com/zeadhelal579-ux/linkedin-agent/tree/frontend) | Original Arabic dashboard |
-| [backend](https://github.com/zeadhelal579-ux/linkedin-agent/tree/backend) | Local Python server, archive, integration and runtime scripts |
-| [ai](https://github.com/zeadhelal579-ux/linkedin-agent/tree/ai) | Model orchestration and editorial/evidence guides |
-| [frontend-deploy](https://github.com/zeadhelal579-ux/linkedin-agent/tree/frontend-deploy) | Full interactive showcase with fictional sample records |
-
-## Local operation
-
-From the original prepared project folder, run:
+افتح **LinkedIn Agent.desktop** من Dolphin، أو شغّل من التيرمنال:
 
 ```bash
-bash run-local.sh
+./start.sh --open
 ```
 
-Open http://127.0.0.1:8765/. The local application uses Python and Ollama. Its private archive, account configuration and model weights are kept on the local machine.
+الواجهة على [127.0.0.1:8765](http://127.0.0.1:8765/). للتشغيل في التيرمنال ومتابعة الأخطاء، استخدم `./start.sh`. إغلاق تبويب المتصفح يسمح للأداة تفضل تتابع فولدر الإضافة وتبعت إشعارات. بعد إعادة تشغيل الجهاز افتح الأداة تاني، أو ضيف اختصارها من **KDE System Settings → Autostart** لو حابب تبدأ مع كل تسجيل دخول.
 
-The Vercel showcase uses browser-local sample data to demonstrate all six dashboard sections, with no real LinkedIn account or live publication.
+التشغيل يستخدم Vulkan على كارت NVIDIA عند توفر ملفات التشغيل المحلية في `runtime/ollama-vulkan`. لاستيراد ملف الموديل المحلي مجددًا، استخدم `OLLAMA_HOST=127.0.0.1:18434 ollama create gemma4-local:26b-q3 -f runtime/Modelfile.gemma26` أثناء تشغيل الأداة.
 
-## Stack
+## ملفاتك
 
-HTML, CSS, JavaScript, Python, Ollama, local OCR and the optional LinkedIn API.
+```
+container/
+├── archive/
+│   ├── add/
+│   ├── original imports/
+│   ├── categories/
+│   │   ├── certificates/
+│   │   ├── hackathons/
+│   │   ├── competitions/
+│   │   ├── projects/
+│   │   └── other/
+│   ├── drafts/
+│   └── settings/
+└── final post/
+```
+
+- حط الملفات في `add` أو ارفعها من الواجهة. الأداة تراجع الفولدر تلقائيًا كل 10 ثواني وهي شغالة. التصنيف بيستخدم نص المستندات وOCR محلي للصور. تقدر تصحح التصنيف بنفسك. لو ضفت فولدر أو ZIP، نسخة الاستيراد الأصلية بتتحفظ كاملة في `archive/original imports`، والملفات المدعومة بتدخل التصنيف. تقدر ترفق الصور الأصلية مباشرة بأي مسودة.
+- اختار الملفات المصنّفة واكتب ملاحظاتك. الأداة تكتب بالإنجليزي وتحتفظ بنسخة من صور المسودة حتى لو غيّرت تصنيف الأصل. تقدر تعدّل الكابشن بنفسك أو تطلب تعديل بالمصري. سجل النسخ بيرجّع نص وصور ومقتطفات النسخ الجديدة مع بعض. النسخ القديمة بتعرض البيانات المتاحة وقت حفظها.
+- حط كلامك في **احكي عن الإنجاز**. لو بتستعين ببوست زميل، افتح **بوست مرجعي وروابط وهاشتاجات** وحط كلامه في خانة المرجع. اختار روابط التغطية اللي عايز تظهر بإضافتها هناك، كل رابط في سطر. الحد الافتراضي 3 هاشتاجات وتقدر تختار صفر.
+- أثناء الكتابة هتشوف مرحلة الشغل في أعلى الداشبورد. بعد الكتابة، افتح **المقتطفات اللي استخدمها الموديل** لمراجعة كلامك أو المرجع أو ملخص المرفق. التطابق بيثبت وجود الجملة في المدخل، وصحة المعلومة نفسها ترجع لمصدرها.
+- في **نوع البوست** تقدر تختار الدليل يدويًا أو تسيب الاختيار للإيجنت. قواعد الكتابة قابلة للتعديل في `agent/guides`. تفاصيل المراحل الجاية في [خطة التطوير](DEVELOPMENT.md).
+- سكيل المواقع موجود في [site-guides](agent/skills/site-guides/SKILL.md). الإيجنت بيختار القواعد حسب روابطك ووجود README أو ديمو. هتشوف الأدلة اللي استخدمها تحت عنوان المسودة. تقدر تعدّل دليل موقع من فولدر `references`، والتعديل يتقري مع الطلب التالي.
+- اعتمد النسخة اللي هتنشرها. بعد النشر يدويًا، حط رابط بوست LinkedIn وتاريخ النشر لو مختلف عن الوقت الحالي. الأداة تحفظ `caption.txt` و`post.json` ومجلد `media` في `final post`. الواجهة تعرض الأحدث الأول.
+- إشعار الجاهزية يطلع أول ما المسودة تخلص، وزر **افتح المسودة** في الإشعار يفتحها مباشرة. التذكير بعد 3 أيام من آخر نشر مسجّل، أو كل 3 أيام لو مفيش نشر. أثناء إيقاف الجهاز الإشعار يتأجل لحد ما الأداة ترجع تشتغل في جلسة KDE.
+- كتابة البروفايل من شاشة **البروفايل** تطلّع Headline وAbout واقتراحات Featured للنسخ.
+
+## المشاريع
+
+اختار فولدر المشروع من الواجهة. الأداة تقرأ README ورابط GitHub من إعداد `origin`. رابط الديمو يظهر من README لو فيه عنوان Vercel، أو من العنوان اللي تدخله بنفسك. زر صورة الديمو يستخدم Firefox في جلسة منفصلة لتصوير الرابط. جرّب الرابط والصورة قبل النشر.
+
+لو المشروع مربوط بـVercel وعنده `.vercel/project.json`، ممكن تفعّل جلب دومين الإنتاج من Vercel API بعمل ملف خاص `container/archive/settings/vercel.json` فيه مفتاح `token`. استخدم توكن Vercel خاص بحسابك لو محتاج الميزة دي. الملف جزء من بياناتك المحلية ومش مطلوب لاستخدام الأداة الأساسية.
+
+## الربط مع LinkedIn
+
+1. اعمل تطبيق من [LinkedIn Developer Portal](https://www.linkedin.com/developers/apps). صفحة الإعداد بتطلب ربط LinkedIn Page وإتمام التحقق لو LinkedIn طلبه.
+2. من **Products** فعّل **Share on LinkedIn** و**Sign In with LinkedIn using OpenID Connect**.
+3. في **Auth → Authorized redirect URLs** احفظ `http://localhost:8765/linkedin/callback`. اتأكد إن `openid` و`profile` و`w_member_social` ظاهرين في الصلاحيات.
+4. افتح **ربط LinkedIn** في الأداة، وأدخل **Client ID** و**Client Secret** من Auth مباشرة في الواجهة المحلية. اضغط **افتح الموافقة في Brave** وكمّل في شاشة LinkedIn.
+
+بعد الربط، راجع المسودة واعتمدها ثم اختر **انشر علنًا على LinkedIn**. النشر المباشر يدعم النص وصورة واحدة. للمسودات متعددة الصور، استخدم النشر اليدوي وسجّل رابط البوست. الأداة تحفظ تفويض النشر في ملف محلي خاص بالمستخدم. لو انتهت صلاحيته، كرر خطوات الربط. زر فصل الحساب يمسح التفويض المحلي، وتقدر تلغي إذن التطبيق من إعدادات LinkedIn.
+
+[توثيق Share on LinkedIn](https://learn.microsoft.com/en-us/linkedin/consumer/integrations/self-serve/share-on-linkedin)
+
+سجلات التشغيل في `runtime/agent.log` و`runtime/ollama.log`.
