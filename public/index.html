@@ -11,52 +11,99 @@
 </head>
 <body>
   <aside class="sidebar">
-    <div class="brand"><span class="brand-mark" aria-hidden="true">✦</span><div><strong dir="ltr">LinkedIn Agent</strong><small>مساحة إنجازاتك</small></div></div>
+    <svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.086 18.412A2 2 0 0 1 12.67 19H5v-7.672a2 2 0 0 1 .586-1.414L11.75 3.75a6 6 0 1 1 8.49 8.49z"/><path d="M16 8 2 22"/><path d="M17.488 15H9"/></svg>
     <nav aria-label="أقسام التطبيق">
-      <button data-view="compose" aria-current="page"><span aria-hidden="true">＋</span>إنشاء بوست</button>
-      <button data-view="archive"><span aria-hidden="true">▤</span>أرشيف الإنجازات <i id="inbox-count" hidden></i></button>
-      <button data-view="drafts"><span aria-hidden="true">▧</span>المسودات <i id="draft-count" hidden></i></button>
-      <button data-view="published"><span aria-hidden="true">✓</span>سجل البوستات التجريبي</button>
-      <button data-view="profile"><span aria-hidden="true">◉</span>البروفايل</button>
-      <button data-view="connection"><span aria-hidden="true">⛓</span>ربط LinkedIn</button>
+      <button data-view="compose" aria-current="page" title="إنشاء بوست" aria-label="إنشاء بوست"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"/></svg></button>
+      <button data-view="archive" title="أرشيف الإنجازات" aria-label="أرشيف الإنجازات"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><i id="inbox-count" hidden></i></button>
+      <button data-view="drafts" title="المسودات" aria-label="المسودات"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"/><path d="M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z"/><path d="M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1"/></svg><i id="draft-count" hidden></i></button>
+      <button data-view="published" title="سجل البوستات التجريبي" aria-label="سجل البوستات التجريبي"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg></button>
+      <button data-view="profile" title="البروفايل" aria-label="البروفايل"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.925 20.056a6 6 0 0 0-11.851.001"/><circle cx="12" cy="11" r="4"/><circle cx="12" cy="12" r="10"/></svg></button>
+      <button data-view="connection" title="ربط LinkedIn" aria-label="ربط LinkedIn"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></svg></button>
     </nav>
-    <div class="model"><div><span id="model-dot"></span><b id="model-state">جاري فحص الموديل</b></div><small id="model-name" dir="ltr"></small></div>
+    <button class="avatar" data-view="profile" aria-label="البروفايل">Z</button>
   </aside>
   <main>
-    <div class="top"><span id="top-summary">مساحة العرض</span><span class="badge">بيانات تجريبية · Demo</span><output id="activity" role="status" aria-live="polite" hidden></output></div>
-    <div id="reminder-banner" class="reminder-banner" hidden></div>
+    <div class="top">
+      <div class="brand"><span class="mark"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.086 18.412A2 2 0 0 1 12.67 19H5v-7.672a2 2 0 0 1 .586-1.414L11.75 3.75a6 6 0 1 1 8.49 8.49z"/><path d="M16 8 2 22"/><path d="M17.488 15H9"/></svg></span>LinkedIn Agent</div>
+      <details class="account">
+        <summary><span class="avatar">Z</span> زياد هلال <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="card"><span id="top-summary"></span><div class="model"><div><span id="model-dot"></span><b id="model-state">جاري فحص الموديل</b></div><small id="model-name" dir="ltr"></small></div>
+  </div>
+      </details>
+      <span class="badge">تجريبي</span>
+    </div>
+    <output id="activity" role="status" aria-live="polite" hidden></output>
     <section id="compose" class="view">
-      <header><h1>جهّز بوست جديد</h1><p>اكتب اللي حصل بطريقتك، والأداة تجهز لك مسودة بالإنجليزي.</p></header>
-      <div class="workspace">
-        <form id="compose-form" class="card">
-          <h2>تفاصيل الإنجاز</h2>
+      <form id="compose-form" class="workspace">
+        <div class="composer">
+          <header><h1>اكتب بطريقتك</h1><p>اكتب اللي حصل بطريقتك، وهنجهّز لك مسودة بالإنجليزي.</p></header>
+          <div class="card pad">
+            <div class="line"><label for="notes">احكي عن إنجازك</label><small id="save-state"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m17 15-5.5 5.5L9 18"/><path d="M5.516 16.07A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 3.501 7.327"/></svg> <span>حفظ تلقائي</span></small></div>
+            <div class="tools">
+              <button type="button" title="خط عريض" aria-label="خط عريض" data-mark="**"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h9a4 4 0 0 1 0 8H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h7a4 4 0 0 1 0 8"/></svg></button>
+              <button type="button" title="خط مائل" aria-label="خط مائل" data-mark="_"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="19" x2="10" y1="4" y2="4"/><line x1="14" x2="5" y1="20" y2="20"/><line x1="15" x2="9" y1="4" y2="20"/></svg></button>
+              <button type="button" title="قائمة" aria-label="قائمة" data-mark="• "><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg></button>
+              <button type="button" title="إضافة رابط" aria-label="إضافة رابط" id="add-link"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13"/><path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11"/><path d="m9 15 6-6"/></svg></button>
+              <button type="button" title="اختيار من الأرشيف" aria-label="اختيار من الأرشيف" data-attach><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551"/></svg></button>
+            </div>
+            <textarea id="notes" rows="5" maxlength="5000" placeholder="مثال: خلصت أول مشروع ليا في تحليل البيانات! اشتغلت على بيانات مبيعات حقيقية، وصمّمت لوحة تفاعلية ساعدتني أفهم سلوك العملاء وأكتشف فرص جديدة."></textarea>
+            <div id="detected-links" class="link-hint" hidden></div>
+            <div class="line foot"><button type="button" data-attach><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551"/></svg> إضافة ملف <span id="file-count"></span></button><small id="note-count" dir="ltr">0 / 5000</small></div>
+          </div>
+          <details class="card evidence" id="attachments"><summary>ملفات الإنجاز</summary>
+            <label for="input-files" class="drop" id="drop"><b aria-hidden="true">＋</b><strong>اختار ملفات أو اسحبها هنا</strong><span>صور، PDF، أو ملفات نصية</span></label>
+          <input id="input-files" type="file" multiple class="file-control" accept="image/jpeg,image/png,image/webp,image/gif,.pdf,.txt,.md,.csv,.json">
+          <div class="file-head"><h3>اختار مرفقات من الأرشيف <small id="selected-count" class="muted"></small></h3><button type="button" class="plain" data-view="archive">عرض الأرشيف</button></div>
+          <div id="attachment-picker" class="picker"></div>
+
+          </details>
           <div class="field-row">
             <div>
-              <label for="writing-category">نوع البوست</label>
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg><label for="writing-category">نوع البوست</label>
               <select id="writing-category"></select>
             </div>
             <div>
-              <label for="writing-tone">نبرة الكتابة</label>
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10v3"/><path d="M6 6v11"/><path d="M10 3v18"/><path d="M14 8v7"/><path d="M18 5v13"/><path d="M22 10v3"/></svg><label for="writing-tone">نبرة الكتابة</label>
               <select id="writing-tone">
-                <option value="balanced">متوازنة وطبيعية</option>
+                <option value="balanced">متوازنة</option>
                 <option value="technical">تقنية وهندسية</option>
                 <option value="concise">مختصرة ومباشرة</option>
                 <option value="story">قصصية وتجربة شخصية</option>
               </select>
             </div>
             <div>
-              <label for="writing-length">طول البوست</label>
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 5H3"/><path d="M21 12H9"/><path d="M21 19H7"/></svg><label for="writing-length">طول البوست</label>
               <select id="writing-length">
-                <option value="short">قصير (فقرة-فقرتين)</option>
-                <option value="medium" selected>متوسط (2-3 فقرات)</option>
-                <option value="detailed">مفصل (3-4 فقرات)</option>
+                <option value="short">قصير</option>
+                <option value="medium" selected>متوسط</option>
+                <option value="detailed">مفصل</option>
               </select>
             </div>
           </div>
-          <label for="notes">احكي عن الإنجاز</label>
-          <textarea id="notes" rows="5" maxlength="5000" placeholder="مثال: خلصت كورس في الروبوتات، وأكتر حاجة استفدت منها كانت…"></textarea>
-          <div id="detected-links" class="link-hint" hidden></div>
-          <details><summary>بوست مرجعي وروابط وهاشتاجات وإعدادات الاسم</summary>
+
+          <div class="line submit-row">
+            <button class="primary" type="submit"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></svg> إنشاء المسودة <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></button>
+            <button type="button" id="save-local" title="حفظ على هذا الجهاز"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z"/></svg> حفظ كمسودة</button>
+          </div>
+        </div>
+        <div class="preview-column">
+          <section class="card preview">
+            <div class="line"><h2>معاينة البوست</h2>
+              <button type="button" title="معاينة كمبيوتر" aria-label="معاينة كمبيوتر" id="desktop" aria-pressed="true"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg></button>
+              <button type="button" title="معاينة موبايل" aria-label="معاينة موبايل" id="mobile" aria-pressed="false"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2" ry="2"/><path d="M12 18h.01"/></svg></button>
+            </div>
+            <article dir="ltr">
+              <div class="line"><span class="avatar">Z</span><div><b id="byline">Zead Helal</b><br><small>Data Analyst · 1m</small></div><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></div>
+              <p id="live-caption"></p>
+              <div id="sample-post"><p>Just wrapped up my first data analytics project! I turned raw sales data into an interactive dashboard to uncover customer trends.</p>
+              <b>#DataAnalytics &nbsp; #PowerBI</b>
+              <div class="chart">Sales overview<div><i style="height:25%"></i><i style="height:40.625%"></i><i style="height:34.375%"></i><i style="height:58.59375%"></i><i style="height:44.53125%"></i><i style="height:71.875%"></i><i style="height:54.6875%"></i><i style="height:78.125%"></i><i style="height:63.28125%"></i><i style="height:85.9375%"></i><i style="height:75.78125%"></i><i style="height:100%"></i></div></div></div>
+              <div id="media"></div>
+              <div class="social"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88"/><path d="M7 10v12"/></svg> Like <span></span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg> Comment <span></span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 3-3 3 3"/><path d="M13 18H7a2 2 0 0 1-2-2V6"/><path d="m22 15-3 3-3-3"/><path d="M11 6h6a2 2 0 0 1 2 2v10"/></svg> Repost</div>
+            </article>
+          </section>
+          <details id="advanced"><summary><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/><path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/></svg> خيارات متقدمة <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <details><summary>بوست مرجعي وروابط وهاشتاجات وإعدادات الاسم</summary>
             <label for="author-name">اسمك في LinkedIn (اختياري — لمنع ذكر اسمك كزميل)</label>
             <div class="path-picker"><input id="author-name" type="text" maxlength="100" placeholder="مثال: Zead Helal"><button id="save-prefs" type="button">احفظ التفضيلات</button></div>
             <label for="reference">بوست زميل أو نص مرجعي</label>
@@ -73,17 +120,12 @@
             <input id="demo" type="url" dir="ltr" placeholder="https://my-project.vercel.app">
             <label class="check"><input id="capture" type="checkbox"> أضف صورة من الديمو</label>
           </details>
-          <button class="primary" type="submit">جهّز المسودة <span aria-hidden="true">✦</span></button>
-        </form>
-        <section class="card evidence">
-          <h2>ملفات الإنجاز</h2>
-          <label for="input-files" class="drop" id="drop"><b aria-hidden="true">＋</b><strong>اختار ملفات أو اسحبها هنا</strong><span>صور، PDF، أو ملفات نصية</span></label>
-          <input id="input-files" type="file" multiple class="file-control" accept="image/jpeg,image/png,image/webp,image/gif,.pdf,.txt,.md,.csv,.json">
-          <div class="file-head"><h3>اختار مرفقات من الأرشيف <small id="selected-count" class="muted"></small></h3><button type="button" class="plain" data-view="archive">عرض الأرشيف</button></div>
-          <div id="attachment-picker" class="picker"></div>
-        </section>
-      </div>
+
+          </details>
+        </div>
+      </form>
     </section>
+    <div id="reminder-banner" class="reminder-banner" hidden></div>
     <section id="archive" class="view" hidden>
       <header><h1>أرشيف الإنجازات</h1><p>الملفات اللي تضيفها بتتنقل للتصنيف المناسب تلقائيًا.</p></header>
       <section class="card">

@@ -57,6 +57,8 @@ function button(text, fn, className) {
 
 function notice(message, error = false) {
   const output = $("activity");
+  clearTimeout(notice.timer);
+  if (message === "تم" || message.startsWith("تم حفظ النص")) notice.timer = setTimeout(() => { output.hidden = true; }, 1800);
   output.textContent = message;
   output.hidden = !message;
   output.classList.toggle("error", error);
@@ -105,6 +107,8 @@ async function task(control, message, action) {
 }
 
 function view(name) {
+  document.querySelector(".account").open = false;
+  window.scrollTo(0,0);
   document.querySelectorAll(".view").forEach((section) => { section.hidden = section.id !== name; });
   document.querySelectorAll("nav [data-view]").forEach((item) => {
     if (item.dataset.view === name) item.setAttribute("aria-current", "page");
@@ -157,7 +161,12 @@ function saveComposeDraft() {
       demo: $("demo").value
     };
     localStorage.setItem(COMPOSE_STORAGE_KEY, JSON.stringify(payload));
-  } catch { /* ignore storage quota errors */ }
+    $("save-state").querySelector("span").textContent = "تم الحفظ";
+    return true;
+  } catch {
+    $("save-state").querySelector("span").textContent = "تعذّر الحفظ";
+    return false;
+  }
 }
 
 function restoreComposeDraft() {
@@ -225,6 +234,7 @@ function updateDetectedLinks() {
 }
 
 function updateSelectedCount() {
+  updatePreview();
   const el = $("selected-count");
   el.textContent = selected.size ? `(${selected.size} مختار)` : "";
 }
@@ -760,6 +770,7 @@ async function refresh() {
   if (!snapshot || JSON.stringify(state.drafts) !== JSON.stringify(snapshot.drafts)) renderDrafts(state);
   if (!snapshot || JSON.stringify(state.posts) !== JSON.stringify(snapshot.posts)) renderPosts(state);
   snapshot = state;
+  updatePreview();
 }
 
 async function checkStatus() {
@@ -927,3 +938,69 @@ Promise.all([checkStatus(), refreshLinkedIn().catch((error) => { $("linkedin-sta
   }
 });
 setInterval(checkStatus, 5000);
+
+// Reuse the showcase generator without creating a draft on each keystroke.
+function updatePreview() {
+  const notes = $("notes").value;
+  const files = [...selected];
+  const links = $("post-links").value;
+  const sample = !notes.trim() && !files.length && !links.trim();
+  const author = $("author-name").value.trim();
+  $("byline").textContent = author && author !== "Demo author" ? author : "Zead Helal";
+  $("byline").closest(".line").querySelector(".avatar").textContent = $("byline").textContent[0];
+  $("note-count").textContent = notes.length + " / " + $("notes").maxLength;
+  $("file-count").textContent = files.length ? "(" + files.length + ")" : "";
+  $("sample-post").hidden = !sample;
+  $("live-caption").textContent = sample ? "" : demoText({
+    notes, links, files, length: $("writing-length").value, hashtag_limit: $("tag-limit").value
+  });
+  const media = $("media");
+  const images = files.filter(path => imageFile.test(path));
+  const key = JSON.stringify(images);
+  if (media.dataset.images !== key) {
+    media.replaceChildren(...images.map(path => image(path, "preview-image")));
+    media.dataset.images = key;
+  }
+}
+$("compose-form").addEventListener("input", updatePreview);
+$("compose-form").addEventListener("invalid", event => {
+  for (let el = event.target.parentElement; el; el = el.parentElement) {
+    if (el.tagName === "DETAILS") el.open = true;
+  }
+}, true);
+$("save-local").addEventListener("click", () => {
+  if (saveComposeDraft()) notice("تم حفظ النص على هذا الجهاز. هتلاقيه هنا لما ترجع.");
+  else notice("تعذّر الحفظ على الجهاز", true);
+});
+for (const control of document.querySelectorAll("[data-attach]")) {
+  control.addEventListener("click", () => {
+    $("attachments").open = !$("attachments").open;
+    if ($("attachments").open) $("attachments").scrollIntoView({block:"center"});
+  });
+}
+$("add-link").addEventListener("click", () => {
+  $("advanced").open = true;
+  $("post-links").closest("details").open = true;
+  $("post-links").focus();
+});
+for (const control of document.querySelectorAll("[data-mark]")) {
+  control.addEventListener("click", () => {
+    const notes = $("notes");
+    const mark = control.dataset.mark;
+    const start = notes.selectionStart;
+    const end = notes.selectionEnd;
+    const suffix = mark === "• " ? "" : mark;
+    if (notes.value.length + mark.length + suffix.length > notes.maxLength) return;
+    notes.setRangeText(mark + notes.value.slice(start,end) + suffix, start, end);
+    notes.focus();
+    notes.setSelectionRange(start + mark.length, end + mark.length);
+    notes.dispatchEvent(new Event("input", {bubbles:true}));
+  });
+}
+for (const mode of ["mobile","desktop"]) {
+  $(mode).addEventListener("click", () => {
+    document.querySelector(".preview article").classList.toggle("phone", mode === "mobile");
+    $("mobile").setAttribute("aria-pressed", String(mode === "mobile"));
+    $("desktop").setAttribute("aria-pressed", String(mode === "desktop"));
+  });
+}
