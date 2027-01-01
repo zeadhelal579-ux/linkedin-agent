@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LinkedIn Agent</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">✦</span><div><strong dir="ltr">LinkedIn Agent</strong><small>مساحة إنجازاتك</small></div></div>
+    <nav aria-label="أقسام التطبيق">
+      <button data-view="compose" aria-current="page"><span aria-hidden="true">＋</span>إنشاء بوست</button>
+      <button data-view="archive"><span aria-hidden="true">▤</span>أرشيف الإنجازات <i id="inbox-count" hidden></i></button>
+      <button data-view="drafts"><span aria-hidden="true">▧</span>المسودات <i id="draft-count" hidden></i></button>
+      <button data-view="published"><span aria-hidden="true">✓</span>البوستات المنشورة</button>
+      <button data-view="profile"><span aria-hidden="true">◉</span>البروفايل</button>
+      <button data-view="connection"><span aria-hidden="true">⛓</span>ربط LinkedIn</button>
+    </nav>
+    <div class="model"><div><span id="model-dot"></span><b id="model-state">جاري فحص الموديل</b></div><small id="model-name" dir="ltr"></small></div>
+  </aside>
+  <main>
+    <div class="top"><span id="top-summary">مساحة العمل</span><output id="activity" role="status" aria-live="polite" hidden></output></div>
+    <div id="reminder-banner" class="reminder-banner" hidden></div>
+    <section id="compose" class="view">
+      <header><h1>جهّز بوست جديد</h1><p>اكتب اللي حصل بطريقتك، والأداة تجهز لك مسودة بالإنجليزي.</p></header>
+      <div class="workspace">
+        <form id="compose-form" class="card">
+          <h2>تفاصيل الإنجاز</h2>
+          <div class="field-row">
+            <div>
+              <label for="writing-category">نوع البوست</label>
+              <select id="writing-category"></select>
+            </div>
+            <div>
+              <label for="writing-tone">نبرة الكتابة</label>
+              <select id="writing-tone">
+                <option value="balanced">متوازنة وطبيعية</option>
+                <option value="technical">تقنية وهندسية</option>
+                <option value="concise">مختصرة ومباشرة</option>
+                <option value="story">قصصية وتجربة شخصية</option>
+              </select>
+            </div>
+            <div>
+              <label for="writing-length">طول البوست</label>
+              <select id="writing-length">
+                <option value="short">قصير (فقرة-فقرتين)</option>
+                <option value="medium" selected>متوسط (2-3 فقرات)</option>
+                <option value="detailed">مفصل (3-4 فقرات)</option>
+              </select>
+            </div>
+          </div>
+          <label for="notes">احكي عن الإنجاز</label>
+          <textarea id="notes" rows="5" maxlength="5000" placeholder="مثال: خلصت كورس في الروبوتات، وأكتر حاجة استفدت منها كانت…"></textarea>
+          <div id="detected-links" class="link-hint" hidden></div>
+          <details><summary>بوست مرجعي وروابط وهاشتاجات وإعدادات الاسم</summary>
+            <label for="author-name">اسمك في LinkedIn (اختياري — لمنع ذكر اسمك كزميل)</label>
+            <div class="path-picker"><input id="author-name" type="text" maxlength="100" placeholder="مثال: Zead Helal"><button id="save-prefs" type="button">احفظ التفضيلات</button></div>
+            <label for="reference">بوست زميل أو نص مرجعي</label>
+            <textarea id="reference" rows="4" maxlength="5000" placeholder="لو حد كتب عن نفس الإنجاز، حط كلامه هنا"></textarea>
+            <label for="post-links">الروابط اللي عايز تنشرها، رابط https في كل سطر</label>
+            <textarea id="post-links" rows="2" dir="ltr"></textarea>
+            <label for="tag-limit">أقصى عدد هاشتاجات</label>
+            <input id="tag-limit" type="number" min="0" max="12" value="3" required>
+          </details>
+          <details><summary>البيانات واللينكات الخاصة بمشروع</summary>
+            <label for="project">مسار فولدر المشروع</label>
+            <div class="path-picker"><input id="project" type="text" dir="ltr" placeholder="/path/to/project"><button id="pick-project" type="button">اختار فولدر</button></div>
+            <label for="demo">لينك الديمو، لو موجود</label>
+            <input id="demo" type="url" dir="ltr" placeholder="https://my-project.vercel.app">
+            <label class="check"><input id="capture" type="checkbox"> أضف صورة من الديمو</label>
+          </details>
+          <button class="primary" type="submit">جهّز المسودة <span aria-hidden="true">✦</span></button>
+        </form>
+        <section class="card evidence">
+          <h2>ملفات الإنجاز</h2>
+          <label for="input-files" class="drop" id="drop"><b aria-hidden="true">＋</b><strong>اختار ملفات أو اسحبها هنا</strong><span>صور، PDF، أو ملفات نصية</span></label>
+          <input id="input-files" type="file" multiple class="file-control" accept="image/jpeg,image/png,image/webp,image/gif,.pdf,.txt,.md,.csv,.json">
+          <div class="file-head"><h3>اختار مرفقات من الأرشيف <small id="selected-count" class="muted"></small></h3><button type="button" class="plain" data-view="archive">عرض الأرشيف</button></div>
+          <div id="attachment-picker" class="picker"></div>
+        </section>
+      </div>
+    </section>
+    <section id="archive" class="view" hidden>
+      <header><h1>أرشيف الإنجازات</h1><p>الملفات اللي تضيفها بتتنقل للتصنيف المناسب تلقائيًا.</p></header>
+      <section class="card">
+        <div class="file-head"><h2>ملفات في انتظار التصنيف</h2><div class="actions"><button id="scan">صنّف دلوقتي</button><button data-folder="inbox">افتح فولدر add</button><button data-folder="originals">أصول الاستيراد</button></div></div>
+        <div id="inbox"></div>
+      </section>
+      <div class="file-head category-heading"><h2>التصنيفات</h2><button data-folder="categories">افتح فولدر التصنيفات</button></div>
+      <div id="categories" class="categories"></div>
+    </section>
+    <section id="drafts" class="view" hidden>
+      <header><h1>المسودات</h1><p>راجع الكابشن والصور قبل ما تعتمد النسخة النهائية.</p></header>
+      <div class="workspace">
+        <section class="card"><h2>مسوداتك</h2><div id="draft-list"></div></section>
+        <section class="card" id="editor"><p class="muted">اختار مسودة علشان تراجعها.</p></section>
+      </div>
+    </section>
+    <section id="published" class="view" hidden>
+      <header><h1>البوستات المنشورة</h1><p>الكابشن والصور وروابط البوستات، من الأحدث للأقدم.</p></header>
+      <section class="card"><div class="file-head"><h2>سجل النشر</h2><button data-folder="final">افتح فولدر final post</button></div><div id="published-list"></div></section>
+    </section>
+    <section id="profile" class="view" hidden>
+      <header><h1>جهّز البروفايل</h1><p>اكتب اهتماماتك ومهاراتك وأهم مشاريعك، وخد نصوص جاهزة للنسخ.</p></header>
+      <div class="workspace">
+        <form id="profile-form" class="card">
+          <label for="profile-notes">نبذة عنك وإنجازاتك</label>
+          <textarea id="profile-notes" rows="7" maxlength="5000" placeholder="بدرس إيه؟ بشتغل على إيه؟ أنهي مشاريع أو شهادات حابب تعرضها؟"></textarea>
+          <label class="check"><input id="include-published" type="checkbox" checked> أضف إنجازاتي المنشورة تلقائيًا</label>
+          <button class="primary" type="submit">جهّز نصوص البروفايل</button>
+        </form>
+        <section class="card" id="profile-result"><p class="muted">هنا هتلاقي Headline وAbout واقتراحات لقسم Featured.</p></section>
+      </div>
+    </section>
+    <section id="connection" class="view" hidden>
+      <header><h1>ربط LinkedIn</h1><p id="linkedin-state">جاري التحقق من حالة الربط…</p></header>
+      <div class="workspace">
+        <form id="connect-form" class="card" autocomplete="off">
+          <h2>بيانات تطبيق LinkedIn</h2>
+          <label for="client-id">Client ID</label>
+          <input id="client-id" type="text" dir="ltr" required maxlength="100" autocomplete="off">
+          <label for="client-secret">Client Secret</label>
+          <input id="client-secret" type="password" dir="ltr" required maxlength="240" autocomplete="off">
+          <button class="primary" type="submit">افتح الموافقة في Brave</button>
+        </form>
+        <section class="card">
+          <h2>إعداد التطبيق</h2>
+          <p>في LinkedIn Developer Portal، فعّل Share on LinkedIn وSign In with LinkedIn using OpenID Connect. أضف العنوان ده تحت Authorized redirect URLs في Auth.</p>
+          <pre dir="ltr" id="redirect-url">http://localhost:8765/linkedin/callback</pre>
+          <div class="actions">
+            <button type="button" id="copy-callback">انسخ عنوان الربط</button>
+            <a class="link" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/developers/apps">افتح Developer Portal</a>
+            <button type="button" id="unlink-linkedin" hidden>افصل الحساب من الأداة</button>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
